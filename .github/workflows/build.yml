@@ -17,6 +17,7 @@ jobs:
           install: >-
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-curl
+      - run: curl -sL https://github.com/nlohmann/json/releases/latest/download/json.hpp -o json.hpp
       - run: g++ -O2 kod.cpp -o program.exe -lcurl -lwinhttp -lcrypt32 -lws2_32
       - uses: softprops/action-gh-release@v2
         with:
